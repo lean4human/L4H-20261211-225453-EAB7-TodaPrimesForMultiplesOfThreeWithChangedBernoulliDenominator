@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, let $T(n)$ be the set of odd primes $p$ such that $p-1\\mid 4n$ and $\\gcd\\!\\left(p,\\frac{4n}{p-1}\\right)=1$.",
+      "id": "toda-prime-set",
+      "lean_fragment": "((Finset.range (4 * n + 2)).filter fun p =>\n      p.Prime ∧ Odd p ∧ p - 1 ∣ 4 * n ∧ Nat.Coprime p (4 * n / (p - 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $t(n)=|T(n)|$.",
+      "id": "toda-prime-count",
+      "lean_fragment": "((Finset.range (4 * n + 2)).filter fun p =>\n      p.Prime ∧ Odd p ∧ p - 1 ∣ 4 * n ∧ Nat.Coprime p (4 * n / (p - 1))).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive even integer $k$, let $D_k$ be the positive denominator of the Bernoulli number $B_k$ in lowest terms.",
+      "id": "bernoulli-denominator",
+      "lean_fragment": "(bernoulli (12 * m)).den ≠ (bernoulli 12).den",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every positive integer $m$ satisfy\n$$D_{12m}\\ne D_{12}\\;\\Longrightarrow\\;t(3m)\\ge t(3)?$$",
+      "id": "base-three-implication",
+      "lean_fragment": "∀ m : ℕ, 0 < m →\n    (bernoulli (12 * m)).den ≠ (bernoulli 12).den →\n    todaPrimeCount 3 ≤ todaPrimeCount (3 * m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-95420cc4c365354fd8d173432529684035a844c1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses the base three question for every positive multiplier and retains the condition that the Bernoulli denominator changes. A finite set counts primes by the divisibility and coprimality criteria of the original definition.",
+      "credit": "Stephen McKean posed the base three case in Toda primes and obtained the lower bound for multiples of three in Corollary Three dot Three under Conjecture One dot Four.",
+      "motivation": "McKean asks whether the Toda prime count at a positive multiple of three is at least the count at three whenever the corresponding Bernoulli denominator changes. An affirmative answer combined with his result for equal denominators would give at least three Toda primes at every positive multiple of three.",
+      "statement": "For a positive integer $n$, let $T(n)$ be the set of odd primes $p$ such that $p-1\\mid 4n$ and $\\gcd\\!\\left(p,\\frac{4n}{p-1}\\right)=1$. Write $t(n)=|T(n)|$. For each positive even integer $k$, let $D_k$ be the positive denominator of the Bernoulli number $B_k$ in lowest terms.\n\nDoes every positive integer $m$ satisfy\n$$D_{12m}\\ne D_{12}\\;\\Longrightarrow\\;t(3m)\\ge t(3)?$$",
+      "title": "Toda prime counts for multiples of three when the Bernoulli denominator changes"
+    },
+    "zh": {
+      "contribution": "Lean 命题量化所有正整数乘数，保留伯努利分母改变的条件，并用有限集合按原文的整除与互素条件统计 Toda 素数。",
+      "credit": "斯蒂芬·麦基恩在《Toda primes》中点名基数为三的子问，并在猜想一点四的假设下，由推论三点三给出三的正倍数的 Toda 素数个数下界。",
+      "motivation": "麦基恩问，当对应的伯努利分母改变时，三的任意正倍数的 Toda 素数是否至少与三的一样多。若答案是肯定的，结合他对分母相等情形的结论，就能推出三的每个正倍数都至少有三个 Toda 素数。",
+      "statement": "对正整数 $n$，令 $T(n)$ 为满足 $p-1\\mid 4n$ 且 $\\gcd\\!\\left(p,\\frac{4n}{p-1}\\right)=1$ 的奇素数 $p$ 的集合。记 $t(n)=|T(n)|$。对每个正偶整数 $k$，令 $D_k$ 为伯努利数 $B_k$ 约成最简分数后的正分母。\n\n每个正整数 $m$ 是否都满足\n$$D_{12m}\\ne D_{12}\\;\\Longrightarrow\\;t(3m)\\ge t(3)?$$",
+      "title": "伯努利分母改变时三的倍数的 Toda 素数个数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-225453-EAB7-TodaPrimesForMultiplesOfThreeWithChangedBernoulliDenominator",
+  "review_scope": {
+    "boundary_cases": "A zero multiplier falls outside the positive domain. At multiplier one the antecedent fails because the two indices coincide.",
+    "correspondence": {
+      "conclusion": "The number of Toda primes at three times the multiplier is at least the number of Toda primes at three.",
+      "correspondence": "Substituting three for the base gives the indices twelve and twelve times the multiplier. The fixed baseline denominator determines the source parameter.",
+      "definitions": "Definition 1.1 defines the set and its cardinality. Proposition 5.3 names the Bernoulli denominator and Notation 5.5 characterizes it.",
+      "hypotheses": "The multiplier is positive and the denominator at twelve times the multiplier differs from the denominator at twelve.",
+      "reviewer": "site-review-FAW-1pSTNqwYNRt5fX6xEbDhHlxaWC0DaFuNMEieVfw",
+      "scope": "The proposition covers the author’s base three question from the second part, as discussed immediately after Conjecture 5.6.",
+      "source_statement": "On page eight, the paragraph after Conjecture 5.6 singles out the second part at base three as a case to prove."
+    },
+    "dependencies": "The Lean definitions use Mathlib. McKean’s conditional result assumes Conjecture 1.4, with the conditional status recorded in the citation.",
+    "domains": "The Toda inputs are positive integers represented as natural numbers. Both Bernoulli indices are positive even natural numbers.",
+    "nonvacuity": "At multiplier four the denominator at index forty-eight is forty-six thousand four hundred ten and the denominator at index twelve is two thousand seven hundred thirty.",
+    "preparer": "site-publication-95420cc4c365354fd8d173432529684035a844c1",
+    "reviewer": "site-review-FAW-1pSTNqwYNRt5fX6xEbDhHlxaWC0DaFuNMEieVfw",
+    "source_sha256": "0f1846ec56f6326812206420de5dd1909ca365df12b8179d87b50a96b53557e0",
+    "target_digest": "e9cbab09dddbd8cd8897ea8f8e6dece475e50186f399d8d90b1ecacadb69d1f8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stephen McKean"
+    ],
+    "locator": "Page eight, the second part of Conjecture Five dot Six and the discussion of the base three case immediately after the conjecture.",
+    "path": "README.md",
+    "prior_credit": "Stephen McKean singled out the base three case and proved the lower bound under Conjecture One dot Four in the same paper.",
+    "revision": "95420cc4c365354fd8d173432529684035a844c1",
+    "sha256": "0f1846ec56f6326812206420de5dd1909ca365df12b8179d87b50a96b53557e0"
+  },
+  "source_digest": "0f1846ec56f6326812206420de5dd1909ca365df12b8179d87b50a96b53557e0",
+  "sources": {
+    "README.md": {
+      "sha256": "0f1846ec56f6326812206420de5dd1909ca365df12b8179d87b50a96b53557e0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let todaPrimeCount : ℕ → ℕ := fun n =>\n    ((Finset.range (4 * n + 2)).filter fun p =>\n      p.Prime ∧ Odd p ∧ p - 1 ∣ 4 * n ∧ Nat.Coprime p (4 * n / (p - 1))).card\n  ∀ m : ℕ, 0 < m →\n    (bernoulli (12 * m)).den ≠ (bernoulli 12).den →\n    todaPrimeCount 3 ≤ todaPrimeCount (3 * m)\n",
+    "state": "preparing",
+    "target_digest": "e9cbab09dddbd8cd8897ea8f8e6dece475e50186f399d8d90b1ecacadb69d1f8"
+  },
+  "target_id": "proposition"
+}
