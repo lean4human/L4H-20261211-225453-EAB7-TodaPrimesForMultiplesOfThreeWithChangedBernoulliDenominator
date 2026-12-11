@@ -24,6 +24,30 @@
           "value": "若答案为是，结合 McKean 关于分母相等情形的结果，就能证明三的每个正倍数都至少有三个 Toda 素数。"
         }
       },
+      "review": {
+        "boundary_cases": "A zero multiplier falls outside the positive domain. At multiplier one the antecedent fails because the two indices coincide.",
+        "correspondence": {
+          "conclusion": "The number of Toda primes at three times the multiplier is at least the number of Toda primes at three.",
+          "correspondence": "Substituting three for the base gives the indices twelve and twelve times the multiplier. The fixed baseline denominator determines the source parameter.",
+          "definitions": "Definition 1.1 defines the set and its cardinality. Proposition 5.3 names the Bernoulli denominator and Notation 5.5 characterizes it.",
+          "hypotheses": "The multiplier is positive and the denominator at twelve times the multiplier differs from the denominator at twelve.",
+          "reviewer": "site-review-FAW-1pSTNqwYNRt5fX6xEbDhHlxaWC0DaFuNMEieVfw",
+          "scope": "The proposition covers the author’s base three question from the second part, as discussed immediately after Conjecture 5.6.",
+          "source_statement": "On page eight, the paragraph after Conjecture 5.6 singles out the second part at base three as a case to prove."
+        },
+        "dependencies": "The Lean definitions use Mathlib. McKean’s conditional result assumes Conjecture 1.4, with the conditional status recorded in the citation.",
+        "domains": "The Toda inputs are positive integers represented as natural numbers. Both Bernoulli indices are positive even natural numbers.",
+        "evidence": {
+          "audit_sha256": "94fb0209ce76e9995f7a61b111fe3a8837917969d13463b4cd494c9f32ee2371",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ae7ba0900878da76be61e4e656f708a52ab3776dfc950f86a6178dbae0f9eced"
+        },
+        "nonvacuity": "At multiplier four the denominator at index forty-eight is forty-six thousand four hundred ten and the denominator at index twelve is two thousand seven hundred thirty.",
+        "preparer": "site-publication-95420cc4c365354fd8d173432529684035a844c1",
+        "reviewer": "site-review-FAW-1pSTNqwYNRt5fX6xEbDhHlxaWC0DaFuNMEieVfw",
+        "source_sha256": "0f1846ec56f6326812206420de5dd1909ca365df12b8179d87b50a96b53557e0",
+        "target_digest": "e9cbab09dddbd8cd8897ea8f8e6dece475e50186f399d8d90b1ecacadb69d1f8"
+      },
       "source": {
         "authors": [
           "Stephen McKean"
@@ -34,7 +58,7 @@
         "revision": "95420cc4c365354fd8d173432529684035a844c1",
         "sha256": "0f1846ec56f6326812206420de5dd1909ca365df12b8179d87b50a96b53557e0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e9cbab09dddbd8cd8897ea8f8e6dece475e50186f399d8d90b1ecacadb69d1f8"
     }
   }
