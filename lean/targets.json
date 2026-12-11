@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-225453-EAB7-TodaPrimesForMultiplesOfThreeWithChangedBernoulliDenominator",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $T(n)$ be the set of odd primes $p$ such that $p-1\\mid 4n$ and $\\gcd\\!\\left(p,\\frac{4n}{p-1}\\right)=1$. Write $t(n)=|T(n)|$. For each positive even integer $k$, let $D_k$ be the positive denominator of the Bernoulli number $B_k$ in lowest terms.\n\nDoes every positive integer $m$ satisfy\n$$D_{12m}\\ne D_{12}\\;\\Longrightarrow\\;t(3m)\\ge t(3)?$$",
+          "title": "Toda prime counts for multiples of three when the Bernoulli denominator changes",
+          "value": "Together with McKean’s result for equal denominators, an affirmative answer would establish that every positive multiple of three has at least three Toda primes."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，令 $T(n)$ 为满足 $p-1\\mid 4n$ 且 $\\gcd\\!\\left(p,\\frac{4n}{p-1}\\right)=1$ 的奇素数 $p$ 的集合。记 $t(n)=|T(n)|$。对每个正偶整数 $k$，令 $D_k$ 为伯努利数 $B_k$ 约成最简分数后的正分母。\n\n每个正整数 $m$ 是否都满足\n$$D_{12m}\\ne D_{12}\\;\\Longrightarrow\\;t(3m)\\ge t(3)?$$",
+          "title": "伯努利分母改变时三的倍数的 Toda 素数个数",
+          "value": "若答案为是，结合 McKean 关于分母相等情形的结果，就能证明三的每个正倍数都至少有三个 Toda 素数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stephen McKean"
+        ],
+        "locator": "Page eight, the second part of Conjecture Five dot Six and the discussion of the base three case immediately after the conjecture.",
+        "path": "README.md",
+        "prior_credit": "Stephen McKean singled out the base three case and proved the lower bound under Conjecture One dot Four in the same paper.",
+        "revision": "95420cc4c365354fd8d173432529684035a844c1",
+        "sha256": "0f1846ec56f6326812206420de5dd1909ca365df12b8179d87b50a96b53557e0"
+      },
+      "state": "preparing",
+      "target_digest": "e9cbab09dddbd8cd8897ea8f8e6dece475e50186f399d8d90b1ecacadb69d1f8"
+    }
+  }
 }
