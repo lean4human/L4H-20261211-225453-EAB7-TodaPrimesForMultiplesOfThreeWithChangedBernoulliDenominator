@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The range includes its largest possible prime, thirteen at input three, and excludes integers above four times the input plus one.",
+      "clause": "toda-prime-set",
+      "conclusion": "For a positive input every eligible prime is at most four times the input plus one, so the finite range includes every prime in the source set.",
+      "definitions": "The filter requires primality, oddness, divisibility of four times the input by the predecessor, and coprimality with the exact quotient.",
+      "dependencies": "The filter uses Mathlib primality, oddness, natural divisibility and coprimality to express the elementary conditions of the paper.",
+      "hypotheses": "An odd prime is at least three. Its predecessor is positive and the divisibility test ensures that natural-number division gives the indicated integer quotient.",
+      "nonvacuity": "The prime thirteen qualifies at input three since its predecessor is twelve and the corresponding quotient is one.",
+      "quantifiers": "Definition 1.1 uses integer inputs. Both inputs used in the target are positive natural numbers under the multiplier condition.",
+      "scope_and_credit": "Stephen McKean gives this definition on page one. The frozen question uses it at positive inputs only.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Table 1 gives the set at three as five, seven and thirteen, so the baseline count is three and the inequality permits equality.",
+      "clause": "toda-prime-count",
+      "conclusion": "The final comparison puts the baseline count on the left of a less than or equal relation with the count at three times the multiplier.",
+      "definitions": "The cardinality of the filtered set represents the number of distinct odd primes satisfying the Toda prime conditions.",
+      "dependencies": "The count depends on Definition 1.1 and its finite set representation. Table 1 identifies the baseline for interpreting the conclusion.",
+      "hypotheses": "For the positive inputs, divisibility of four times the input gives the finite search bound required to take the cardinality.",
+      "nonvacuity": "The baseline set explicitly contains three primes, so the comparison asks for a lower bound of three.",
+      "quantifiers": "The count is defined at every positive input considered here and is evaluated at three and three times each positive multiplier.",
+      "scope_and_credit": "McKean introduces the count in Definition 1.1 and compares these cardinalities in the second part of Conjecture 5.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At multiplier one both terms refer to the Bernoulli number at index twelve, so the denominator-change premise fails for that multiplier.",
+      "clause": "bernoulli-denominator",
+      "conclusion": "The inequality of denominators is the premise for the Toda prime count comparison, as in the second part of Conjecture 5.6.",
+      "definitions": "The rational denominator in Lean is positive and reduced, so taking the denominator of the Bernoulli value gives the denominator used in the paper.",
+      "dependencies": "The premise uses Mathlib rational Bernoulli numbers. The paper’s Notation 5.5 supplies the prime-product formula for checking the example.",
+      "hypotheses": "The antecedent compares the denominator at twelve times the multiplier with the denominator at twelve and requires them to differ.",
+      "nonvacuity": "At multiplier four the prime-product formula gives denominator forty-six thousand four hundred ten at index forty-eight and two thousand seven hundred thirty at index twelve.",
+      "quantifiers": "The source uses denominators at positive even indices. Twelve and twelve times any positive natural multiplier satisfy that requirement.",
+      "scope_and_credit": "McKean names these denominators in Proposition 5.3 and uses their inequality in the second part of Conjecture 5.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is outside the positive domain. At multiplier one the two denominators agree, so the antecedent is false.",
+      "clause": "base-three-implication",
+      "conclusion": "A change of denominator implies that the count at the multiple is at least the count at three, with equality permitted.",
+      "definitions": "Fixing base three gives the Bernoulli indices twelve and twelve times the multiplier and uses the Toda prime counts at three and its corresponding multiple.",
+      "dependencies": "The target uses Mathlib definitions. McKean’s Corollary 3.3 gives the lower bound assuming Conjecture 1.4, while the target has just positivity and denominator change as premises.",
+      "hypotheses": "After positivity the sole premise is that the two denominators differ. The denominator named in the source is determined by the baseline index.",
+      "nonvacuity": "The multiplier four satisfies the denominator-change premise because the denominators at indices forty-eight and twelve differ.",
+      "quantifiers": "The question ranges over every positive integer multiplier. Lean quantifies over natural numbers and imposes strict positivity.",
+      "scope_and_credit": "McKean singles out base three in the paragraph following Conjecture 5.6. The fixed upstream refutation of the general clause uses base eleven and multiplier five.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ae7ba0900878da76be61e4e656f708a52ab3776dfc950f86a6178dbae0f9eced",
+  "repository": "lean4human/L4H-20261211-225453-EAB7-TodaPrimesForMultiplesOfThreeWithChangedBernoulliDenominator",
+  "reviewer_operation": "site-review-FAW-1pSTNqwYNRt5fX6xEbDhHlxaWC0DaFuNMEieVfw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen question fixes base three in the second part of Conjecture 5.6, which McKean explicitly discusses on page eight. Definition 1.1 supplies the Toda prime set and its cardinality, and Proposition 5.3 identifies the Bernoulli denominator. The four anchored clauses cover the finite prime set, its count, the reduced denominators and the implication for every positive multiplier. The baseline denominator fixes the named source parameter and the baseline count is the lower bound. Both translations express the same premises and conclusion.",
+  "source_digest": "0f1846ec56f6326812206420de5dd1909ca365df12b8179d87b50a96b53557e0",
+  "target_id": "proposition"
+}
